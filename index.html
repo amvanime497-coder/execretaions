@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0b0d">
-  <title>EXECR(E)ATIONS — Anime Stream</title>
+  <meta name="description" content="NimeKu — katalog dan streaming anime: jadwal tayang, popular, arsip tamat, dan pencarian judul.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="NimeKu">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>NimeKu — Anime Stream</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -15,7 +25,7 @@
 <body>
   <div class="ambient"></div>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">E</span><span>EXECR<span class="red">E</span>ATIONS</span></a>
+    <a class="brand" href="#"><img src="logo.svg" alt="" width="34" height="34" style="border-radius:9px;display:block"><span>NIME<span class="red">KU</span></span></a>
     <nav><a class="active" href="#home">Home</a><a href="#ongoing">Ongoing</a><a href="#complete">Anime Tamat</a><a href="#popular">Popular</a></nav>
     <div class="top-actions"><button class="icon-btn" id="searchToggle" aria-label="Cari">⌕</button><button class="menu-btn" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button></div>
   </header>
@@ -57,10 +67,17 @@
     </section>
   </main>
 
-  <footer><a class="brand" href="#"><span class="brand-mark">E</span><span>EXECR<span class="red">E</span>ATIONS</span></a><p>Anime discovery experience.</p><small>Developed by <strong>Ahmad Padilah</strong> · 2026</small><small class="foot-note">Katalog metadata AniList dengan cache IndexedDB. Hak cipta anime dan materi visual tetap milik pemegang hak masing-masing.</small></footer>
+  <footer><a class="brand" href="#"><img src="logo.svg" alt="" width="34" height="34" style="border-radius:9px;display:block"><span>NIME<span class="red">KU</span></span></a><p>Anime discovery experience.</p><small>Developed by <strong>Ahmad Padilah</strong> · 2026</small><small class="foot-note">Katalog metadata AniList dengan cache IndexedDB. Hak cipta anime dan materi visual tetap milik pemegang hak masing-masing.</small></footer>
 
   <div class="modal hidden" id="detailModal"><div class="modal-backdrop" data-close="detailModal"></div><article class="detail-card"><button class="close" data-close="detailModal">×</button><div class="detail-cover" id="detailCover"></div><div class="detail-body"><p class="eyebrow">ANIME DETAILS</p><h2 id="detailTitle"></h2><div class="detail-meta" id="detailMeta"></div><p id="detailDescription"></p><div class="genres" id="detailGenres"></div><div class="detail-actions"><a class="btn btn-white hidden" id="watchBtn" target="_blank" rel="noopener noreferrer">▶ Tonton episode</a><a class="btn btn-outline" id="anilistLink" target="_blank" rel="noopener noreferrer">Info metadata ↗</a></div><div class="episodes" id="episodeArea"></div></div></article></div>
 
   <div class="toast" id="toast"></div>
   <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body></html>
